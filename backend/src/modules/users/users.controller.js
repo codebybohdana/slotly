@@ -15,17 +15,9 @@ const register = async (req, res) => {
     return res.status(400).json({ message: validationError });
   }
 
-  try {
-    const user = await registerUser(value.email, value.password);
+  const user = await registerUser(value.email, value.password);
 
-    res.status(201).json(user);
-  } catch (error) {
-    if (error.status === 409) {
-      return res.status(409).json({ message: error.message });
-    }
-
-    throw error;
-  }
+  res.status(201).json(user);
 };
 
 export { getUsers, register };
